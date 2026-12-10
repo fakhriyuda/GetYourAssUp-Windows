@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src app: 'wasm-unsafe-eval'; style-src app: 'unsafe-inline'; img-src app: data: blob:; media-src app: blob: mediastream:; connect-src app: data: blob:; worker-src app: blob:;">
+  <title>GetYourAssUp challenge</title>
+  <link rel="stylesheet" href="challenge.css">
+</head>
+<body>
+  <div id="stage">
+
+    <!-- Menyalakan kamera -->
+    <section id="starting" class="screen">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 class="big">STARTING CAMERA…</h1>
+      <p class="hint">please wait a moment</p>
+      <p id="slowHint" class="warn" hidden>Camera isn't responding. Close other apps that use it, or press Cancel.</p>
+      <p id="errorHint" class="warn" hidden></p>
+      <button class="pillbtn" id="btnCancelStart">Cancel</button>
+      <p class="esc">or press Esc</p>
+    </section>
+
+    <!-- Tantangan berjalan -->
+    <section id="running" class="screen" hidden>
+      <header id="header">
+        <div id="step" class="step">MOVE 1 / 5</div>
+        <div id="title" class="title">TILT YOUR HEAD</div>
+        <div id="hint" class="hintline">tilt your head to one side</div>
+      </header>
+
+      <div class="row">
+        <div id="camBox" class="cam">
+          <video id="video" autoplay playsinline muted></video>
+          <div id="posMsg" class="posmsg">Position looks good!</div>
+        </div>
+        <div class="target">
+          <div class="target-title">COPY THIS MOVE</div>
+          <canvas id="fig" width="340" height="420"></canvas>
+          <div id="dots" class="dots"></div>
+        </div>
+      </div>
+
+      <div class="bar"><div id="barFill" class="fill"></div></div>
+
+      <div class="buttons">
+        <button class="pillbtn" id="btnSkipMove">Skip move</button>
+        <button class="pillbtn" id="btnCancel">Cancel</button>
+      </div>
+      <p class="esc">or press Esc</p>
+    </section>
+
+    <!-- Selesai -->
+    <section id="success" class="screen" hidden>
+      <svg class="check" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="#30D158"/>
+        <path d="M34 62L52 80L88 42" fill="none" stroke="#000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1 class="big green">NICE!</h1>
+      <p class="hint">Timer reset. Back to work.</p>
+    </section>
+
+  </div>
+  <script type="module" src="challenge.js"></script>
+</body>
+</html>

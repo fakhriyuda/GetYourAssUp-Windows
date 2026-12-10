@@ -1,0 +1,60 @@
+{
+  "name": "getyourassup",
+  "productName": "GetYourAssUp",
+  "version": "1.0.0",
+  "description": "A floating timer that makes you stand up: sitting alarm, camera pose challenge, and a water tracker.",
+  "author": "fakhriyuda",
+  "license": "MIT",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/",
+    "shots": "electron . --screenshots",
+    "dist": "electron-builder --win --x64 --publish never",
+    "postinstall": "node scripts/vendor.js"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0",
+    "@mediapipe/tasks-vision": "0.10.21"
+  },
+  "build": {
+    "appId": "com.fakhriyuda.getyourassup",
+    "productName": "GetYourAssUp",
+    "copyright": "GetYourAssUp",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "models/**/*",
+      "vendor/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "artifactName": "GetYourAssUp-Setup.exe"
+    }
+  }
+}

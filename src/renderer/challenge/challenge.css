@@ -1,0 +1,94 @@
+:root {
+  --green: #30D158;
+  --red: #FF453A;
+  --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: rgba(0, 0, 0, .9);
+  font-family: var(--font); color: #fff;
+  user-select: none; -webkit-user-select: none; cursor: default;
+}
+
+button { font-family: inherit; border: 0; cursor: pointer; color: inherit; }
+
+/* Semua ukuran dirancang untuk kanvas 1500x1120, lalu diskalakan agar pas di layar (diatur di JS). */
+#stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1500px; height: 1120px;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+
+.screen { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+[hidden] { display: none !important; }
+
+.big { font-size: 80px; font-weight: 800; letter-spacing: .5px; }
+.big.green { color: var(--green); font-size: 96px; }
+.hint { font-size: 38px; font-weight: 500; color: rgba(255,255,255,.7); margin-top: 8px; }
+.warn { font-size: 30px; font-weight: 500; color: #FF9F0A; max-width: 1000px; margin-top: 24px; }
+.esc { font-size: 22px; color: rgba(255,255,255,.5); margin-top: 10px; }
+
+.pillbtn {
+  font-size: 30px; font-weight: 600; color: rgba(255,255,255,.85);
+  background: rgba(255,255,255,.15); padding: 12px 40px; border-radius: 999px;
+  transition: background .15s ease;
+}
+.pillbtn:hover { background: rgba(255,255,255,.25); }
+#btnCancelStart { margin-top: 40px; }
+
+/* ---------- Spinner ---------- */
+.spinner {
+  width: 110px; height: 110px; border-radius: 50%; margin-bottom: 40px;
+  border: 12px solid rgba(255,255,255,.18); border-top-color: #fff;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Tantangan ---------- */
+#running { gap: 30px; justify-content: flex-start; padding-top: 38px; }
+
+#header { height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.step { font-size: 30px; font-weight: 600; color: rgba(255,255,255,.6); }
+.title { font-size: 92px; font-weight: 800; color: #fff; white-space: nowrap; line-height: 1.05; }
+.title.matched { color: var(--green); }
+.title.problem { color: var(--red); font-size: 96px; }
+.hintline { font-size: 38px; font-weight: 500; color: rgba(255,255,255,.75); }
+
+.row { display: flex; align-items: center; gap: 48px; }
+
+.cam {
+  position: relative; width: 960px; height: 640px; border-radius: 40px; overflow: hidden;
+  background: #111; border: 10px solid var(--red);
+  transition: border-width .15s ease, border-color .15s ease;
+}
+.cam.good { border-color: var(--green); }
+.cam.matched { border-width: 18px; border-color: var(--green); }
+.cam video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); /* cermin */ }
+.posmsg {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+  background: var(--red); color: #fff; font-size: 32px; font-weight: 600;
+  padding: 12px 28px; border-radius: 999px; white-space: nowrap; max-width: 90%;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.cam.good .posmsg, .cam.matched .posmsg { background: var(--green); }
+
+.target {
+  width: 440px; height: 640px; border-radius: 40px; background: rgba(255,255,255,.07);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+}
+.target-title { font-size: 28px; font-weight: 600; color: rgba(255,255,255,.6); }
+.dots { display: flex; gap: 14px; }
+.dots i { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.25); display: block; }
+.dots i.done { background: var(--green); }
+.dots i.now { background: rgba(255,255,255,.9); }
+
+.bar { width: 1000px; height: 26px; border-radius: 13px; background: #1d3a28; overflow: hidden; }
+.bar .fill { height: 100%; width: 0; background: var(--green); border-radius: 13px; transition: width .15s linear; }
+
+.buttons { display: flex; gap: 24px; }
+
+.check { width: 140px; height: 140px; margin-bottom: 30px; }
